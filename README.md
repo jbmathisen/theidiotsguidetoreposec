@@ -57,6 +57,10 @@ If you work in security (or have strong opinions about developer safety), we're 
 
 How: comment on the files in an issue, open a PR, or use the [suggestion form](https://github.com/jbmathisen/theidiotsguidetoreposec/issues/new/choose). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## License
+
+Open source under the [MIT License](LICENSE). Use, copy and adapt the skills freely, including in your own or your company's AI setup. Contributions are accepted under the same license.
+
 ## Disclaimer
 
 Following these skills lowers your risk. It doesn't remove it, and it isn't a substitute for professional security advice where the stakes are high.

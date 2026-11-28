@@ -36,6 +36,10 @@ Skills are read by an AI, then explained to a non-expert. So:
 - Mark steps only a human may do with **(human-only)**.
 - Keep each skill focused on its situation. Cross-reference other skills instead of repeating them.
 
+## License
+
+By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE), like the rest of the project.
+
 ## Review and releases
 
 - Changes go to `main` through pull requests only.

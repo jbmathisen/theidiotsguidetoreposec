@@ -1,0 +1,70 @@
+name: Suggest a rule or change
+description: Propose a new security rule, or a change to an existing one. Uses the same fields we triage on.
+labels: ["suggestion", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Fill in what you can. Beginners: it's fine to leave the evidence fields empty and just describe the problem.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill does this belong to?
+      options:
+        - secure-setup
+        - safe-code-intake
+        - safe-package-install
+        - secrets-handling
+        - safe-commit-and-push
+        - agent-safety
+        - incident-response
+        - New skill / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: What should the AI do (or stop doing)? Be concrete. Commands welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: threat
+    attributes:
+      label: Threat
+      description: What real risk does this protect against? Has it happened to people?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence / source
+      description: Links to official docs, security organisations (CISA, NCSC, OWASP, OpenSSF…), or documented incidents.
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost and trade-offs
+      description: How much friction for a beginner? Can it break things, or lock someone out?
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who can do it?
+      options:
+        - The AI can do it (with the user's OK)
+        - Human-only (passwords, 2FA, keys, accepting terms…)
+        - Mixed
+        - Not sure
+  - type: textarea
+    id: verify
+    attributes:
+      label: How do you check it's done?
+  - type: dropdown
+    id: background
+    attributes:
+      label: Your background (optional)
+      description: Helps us weigh suggestions. No credentials needed, and beginner reports are valuable too.
+      options:
+        - Security professional
+        - Developer
+        - Beginner / learning
+        - Prefer not to say

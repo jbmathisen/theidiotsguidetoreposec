@@ -1,0 +1,129 @@
+# Triage
+
+How the content of the skills was decided. **Round 1** evaluated every tip from the first draft of this guide (a single README checklist) against the same criteria, before the content was split into skills. Expert suggestions go through the same process in round 2. The goal is a guide that a non-technical person can hand to their own AI assistant and have it set things up **safely**. So each tip is judged both on whether it's sound advice, and on whether an AI can carry it out without causing harm.
+
+## Criteria
+
+| # | Criterion | Question asked |
+|---|---|---|
+| **T** | Threat | Does it address a real, common threat for a beginner (not a theoretical one)? |
+| **E** | Evidence | Is it backed by authoritative guidance (CISA, NCSC, NIST, OWASP, OpenSSF, vendor docs) or well-documented incidents? |
+| **C** | Cost | Effort and friction for a beginner. Will they keep it up, or switch it off? |
+| **B** | Break risk | Can doing it wrong lock you out, lose data or break your setup? |
+| **A** | AI-safe | Can an AI do it, or must a human (passwords, 2FA, recovery keys, accepting terms)? |
+| **V** | Verifiable | Can you check afterwards that it's actually done? |
+
+**Verdicts**
+
+- **Core**: everyone, first. High threat, strong evidence, low cost.
+- **Recommended**: worth it once you code regularly.
+- **Optional**: situational, or high friction relative to the gain.
+- **Revise**: right idea, but the current wording is wrong, misleading or unsafe for the audience.
+- **Cut**: remove.
+- **Expert input**: plausible, but we lack evidence or the right answer depends on expertise we don't have yet.
+
+---
+
+## Findings that change the guide
+
+These came out of the triage and matter more than any single tip:
+
+1. **Non-coders can't review diffs.** "Read `git diff` before committing" is useless to the target audience. Instead, have the AI explain every change in plain language and explicitly flag new dependencies, network calls and anything touching secrets.
+2. **A guide that AIs execute is itself an attack surface.** If someone merges a malicious change, every reader's AI follows it. This needs: protected `main` with required review, a tagged release that readers point their AI at (not the moving `main` branch), and an AI rule to show every command and ask before running it. *Needs expert input on the governance model.*
+3. **Some human-only steps must be marked as such.** Passwords, 2FA enrolment, recovery keys and BitLocker/FileVault keys: the AI explains, the human does it. An AI enabling disk encryption and losing the recovery key means data loss.
+4. **Two factual errors in round 1:**
+   - `semgrep scan --config auto --metrics=off` doesn't work, because `--config auto` requires metrics. Use `--config p/default --metrics=off`.
+   - "A venv means one bad install doesn't pollute your whole system" overstates it. A malicious package in a venv still runs with all your user's rights. A venv isolates dependencies; it isn't a security boundary.
+5. **"Never `curl | bash`" contradicts official installers** (Homebrew, rustup, uv and others document exactly that). A more honest rule: from an official domain you typed yourself it's accepted practice; from anywhere else, download and read it first.
+6. **One tip names a single vendor (Socket Firewall)** as *the* way. The category ("package firewall / malware check before install") is the tip; tools are examples. Alternatives need expert input.
+
+---
+
+## Tip-by-tip
+
+| Tip | T | E | C | B | A | V | Verdict | Notes |
+|---|---|---|---|---|---|---|---|---|
+| **1. Laptop** | | | | | | | | |
+| Keep OS and tools updated | High | Strong (CISA, NCSC) | Low | Low | AI can check; human approves setting change | Yes | **Core** | Keep. |
+| Encrypt your disk | High (theft) | Strong | Low | **High** (lost recovery key = lost data) | **Human** | Yes | **Revise → Core** | Add: save the recovery key in your password manager *before* enabling. Windows Home has *Device encryption* only on some hardware, not BitLocker. |
+| Password manager, unique passwords | High | Strong | Medium | Low | **Human** | Partly | **Core** | Mark human-only: the AI must never see passwords. |
+| Don't code as administrator | Medium | Moderate | **High** on personal laptops | Medium | Human | Yes | **Revise → Recommended** | Reframe: keep UAC on, don't run your terminal "as administrator", never `sudo npm -g`. |
+| Keep projects out of synced folders | Low (security) | Weak | Medium | Low | AI | Yes | **Revise → Optional** | Mainly a reliability tip (file locks, sync churn), not security. Security version: don't keep secrets in shared or synced folders. |
+| *Gap:* keep built-in antivirus and firewall on | High | Strong | Low | Low | AI can check | Yes | **Proposed Core** | Missing in round 1. |
+| *Gap:* backups | High (ransomware, mistakes) | Strong | Medium | Low | Human | Yes | **Expert input** | Scope question: in or out of a repo-security guide? |
+| **2. GitHub account** | | | | | | | | |
+| 2FA, prefer passkeys or security key | High | Strong (GitHub requires 2FA for contributors) | Low | Medium (lockout) | **Human** | Yes | **Core** | Stress saving the recovery codes. |
+| Fine-grained PATs | High | Strong | Medium | Low | AI can guide | Yes | **Revise → Core** | Beginners mostly shouldn't make tokens at all. Use `gh auth login` or Git Credential Manager (browser sign-in). If a token is really needed: fine-grained, one repo, with an expiry date. |
+| Secret scanning and push protection | High | Strong | Low | Low | AI can check via `gh` | Yes | **Revise → Core** | Already on by default for public repos on personal accounts; the tip is "check it's on". Only catches known key formats, so say so. |
+| SSH keys with passphrase | Medium | Strong | Medium | Low | Human (passphrase) | Yes | **Optional** | HTTPS with a browser sign-in is simpler and equally recommended. Keep the passphrase rule for those who choose SSH. |
+| Dependabot alerts | Medium | Strong | Low | Low | AI | Yes | **Recommended** | Keep. |
+| Protect main branch | Medium (solo) / High (team) | Strong | Low | Low | AI | Yes | **Recommended** | Branch rules on *private* repos need a paid plan on personal accounts; say so. |
+| Sign commits | Low for beginners | Strong | Medium | Low | AI | Yes | **Optional** | Split from branch protection. |
+| **3. Secrets** | | | | | | | | |
+| `.gitignore` `.env` from day one | High | Strong | Low | Low | AI | Yes | **Core** | Keep. |
+| Leaked secret → rotate, don't just delete | High | Strong (GitHub docs) | Low | Low | Human (at the provider) | Yes | **Core** | Keep. |
+| Gitleaks pre-commit | High | Strong | Medium (needs Python + pre-commit) | Low | AI | Yes | **Recommended** | Keep. |
+| Don't paste secrets into AI chats | High | Moderate | Low | Low | Human habit | No | **Revise → Core** | Extend: **don't let the agent read `.env` at all.** Most agents can read files; use the tool's deny rules for `.env*` and key files. |
+| **4. Packages** | | | | | | | | |
+| Check names (typosquatting, slopsquatting) | High | Strong (documented incidents; academic research on AI-hallucinated package names) | Low | Low | AI can check registry data | Partly | **Core** | Needs proper citations added. |
+| Install through a package firewall | High | Moderate | Low | Low | AI | Yes | **Revise → Recommended** | Make it a category, with tools as examples. Note the trade-off: install traffic goes through the vendor's proxy. **Expert input** on alternatives. |
+| Lockfiles + `npm ci` | High | Strong | Low | Low | AI | Yes | **Revise → Recommended** | Fix: `npm ci` still runs install scripts. It enforces the lockfile; it isn't a safety mode for untrusted repos. |
+| `--ignore-scripts` for untrusted repos | High | Strong | Medium (some packages need scripts) | Medium | AI | Yes | **Recommended** | Add: pnpm v10+ blocks dependency install scripts by default. |
+| Python venv | Low (security) | Moderate | Low | Low | AI | Yes | **Revise → Recommended (hygiene)** | Remove the security claim (see finding 4). |
+| Minimum release age | High | Moderate (most malicious releases are pulled within hours to days) | Low | Low | AI | Yes | **Expert input** | Verify which package managers support it and the exact setting names before publishing. |
+| **5. Running other people's code** | | | | | | | | |
+| Don't pipe downloads into a shell | High | Strong | Low | Low | AI | Yes | **Revise → Core** | Nuance for official installers (finding 5). |
+| Separate folder + editor Workspace Trust | Medium | Moderate | Low | Low | AI | Yes | **Revise → Recommended** | Be explicit: a separate folder is **not** isolation. The value is stopping editors from auto-running project config. |
+| Container / VM / Codespaces | High | Strong | Medium–High | Low | AI | Yes | **Recommended** | Caveat: mounting your home folder or the Docker socket defeats it. For beginners, cloud dev environments are the easiest option. |
+| 60-second sanity check | Medium | Weak (heuristics; fake stars are common) | Low | Low | AI can do it | No | **Optional** | Keep, labelled as heuristics. |
+| **6. AI assistants and agents** | | | | | | | | |
+| Treat everything the AI reads as untrusted | High | Strong (OWASP LLM01) | Low | Low | Rules file + human | No | **Core** | Say honestly that a rules file is a weak defence; approvals and limited access are the real ones. |
+| Don't auto-approve everything | High | Strong | Medium | Low | Human (setting) | Yes | **Core** | Keep. |
+| Review diffs before committing | High | Strong | **High for non-coders** | Low | AI explains | No | **Revise → Core** | Replace with "have the AI explain every change in plain language" (finding 1). |
+| Vet MCP servers / extensions | High | Moderate | Low | Low | AI can check | Partly | **Recommended** | Add: give MCP servers least-privilege tokens. |
+| Write security rules into the AI's rules file | Medium | Moderate | Low | Low | AI | Yes | **Recommended** | Keep, labelled as advisory. |
+| Enforce rules with hooks | High | Moderate | High | Medium (can block legitimate work) | AI | Yes | **Optional / advanced** | Tool-specific. Our own testing found easy bypasses, so test the hook against tricky variants. |
+| *Gap:* limit what the agent can read and reach | High | Strong | Low | Low | AI | Yes | **Proposed Core** | Deny rules for `.env*` and keys; no production credentials in the agent's environment; use the tool's sandbox mode where one exists. |
+| **7. Scanners** | | | | | | | | |
+| OSV-Scanner, Gitleaks | High | Strong | Low | Low | AI | Yes | **Recommended** | Have the AI interpret the output; raw results are noisy for beginners. |
+| Semgrep | Medium | Strong | Medium | Low | AI | Yes | **Revise → Optional** | Fix the command (finding 4). |
+| Bandit | Medium | Strong | Low | Low | AI | Yes | **Optional** | Python only. |
+| OpenSSF Scorecard | Low for beginners | Strong | Medium (CLI needs a token) | Low | AI | Yes | **Revise → Optional** | Point to the web viewer instead of the CLI. |
+| **8. Incident response** | | | | | | | | |
+| "If you ran something malicious" steps | High | Moderate | Medium | Low | **Human** | Partly | **Revise + Expert input** | Add: sign out all sessions. Stolen session cookies bypass 2FA, so changing the password isn't enough. Get the order of steps reviewed by an incident-response expert. |
+| If antivirus flags something | Medium | Moderate | Low | Low | AI can look up the detection | Yes | **Recommended** | Keep. |
+| **Contributing rules** | | | | | | | | |
+| "No `curl \| bash` installs" | | | | | | | **Revise** | Align with finding 5. |
+| *Gap:* evidence standard for new tips | | | | | | | **Proposed** | Contributors fill in the T/E/C/B/A/V fields via an issue template; maintainers assign the verdict. |
+
+---
+
+## Where each verdict ended up
+
+After round 1, the checklist was split into situation-triggered skills. Tips marked Cut are gone; the rest live here:
+
+| Section of round 1 | Now in |
+|---|---|
+| 1. Laptop, plus the antivirus and firewall gap | `skills/secure-setup` |
+| 2. GitHub account | `skills/secure-setup` (account), `skills/safe-commit-and-push` (branch protection, going public) |
+| 3. Secrets, plus the "limit what the agent can read" gap | `skills/secrets-handling` |
+| 4. Packages | `skills/safe-package-install` |
+| 5. Running other people's code | `skills/safe-code-intake` |
+| 6. AI assistants | `skills/agent-safety`; "explain the change" in `skills/safe-commit-and-push` |
+| 7. Scanners | Used inside `safe-code-intake` and `safe-commit-and-push` |
+| 8. Incident response | `skills/incident-response` |
+| Operating rules (findings 1–3) | `AGENTS.md`, plus each skill's ground rules |
+| Release pinning (finding 2) | `README.md` ("point your AI at a tagged release") and `CONTRIBUTING.md` |
+
+Open expert questions are also marked inline in the skills with `❓ Expert input needed`.
+
+---
+
+## Open questions for experts
+
+1. Governance: how many reviewers, and who, before a change reaches a release that AIs execute?
+2. Package firewall: which tools to list, and what are the privacy trade-offs?
+3. Minimum release age: supported package managers and exact settings.
+4. Incident response: the right order of steps for a beginner, and when to wipe the machine.
+5. Scope: do backups, browser hygiene and phishing belong here, or do we link out?
+6. Per-OS differences: Windows Home vs Pro, macOS, Linux distros.

@@ -1,0 +1,32 @@
+name: Review feedback
+description: Something in a skill is wrong, outdated, missing or impractical.
+labels: ["review", "needs-triage"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: File and section
+      placeholder: skills/safe-package-install/SKILL.md, step 3
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Wrong or outdated (command doesn't work, claim is false)
+        - Overstates protection
+        - Missing threat or step
+        - Too much friction, people will switch it off
+        - Unsafe for an AI to do
+        - Answer to an "Expert input needed" question
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's wrong, and what should it say instead? Sources welcome.
+    validations:
+      required: true

@@ -4,77 +4,77 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:3f673c8a4c37e0706c4584c0d885b3275d02403dc1e5e859d8d77aeaf8b110c3",
+      "hash": "sha256:dcbb9fd2c421a3493f6719ded80c83705afd9c2f6ac510d2682d3b0aeaa53277",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "agent-safety"
     },
     {
-      "hash": "sha256:80fc4491d90edaffb163f3a749c37f8f6010d7d25931bfd86fc3be632973bdfe",
+      "hash": "sha256:c79d03e57a4fc989ced270823fa38b065b6cff6d2d075ba0e280c9adddecb4c5",
       "rule_id": "EA1",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:9909d29856a89e0fe1472b9076aa08c22f8b278d48f7f59c98266d8d5da81a50",
+      "hash": "sha256:a4eebe70cbb6967aad92d6150802e41a61038ac0ec930ebbaedc7aa0ace779ee",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:e152608a71b857cd16fb40f95e53f2cac094f3752478b475c3e7ef04506541ed",
+      "hash": "sha256:35c81950354894828b99af92c52b61c44564d39883bfdcf9b0cae2e497f022bb",
       "rule_id": "SC2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:5fecdc0891591a321a6d725e59df200e49b38a0f97677f169268fa8159654273",
+      "hash": "sha256:ea192fe46ad50b4e6bea568f6810ff7ad7fe49fe15975721594d0f8fdc6051cc",
       "rule_id": "SC2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:23f50fd38e6899172e9dd3bee8ed1c5b359fa30b6908c6bf373f0f907d7eecce",
+      "hash": "sha256:bc71501673314dd7afb44105aff353acc04db8ff737ec7526241e276c424ef10",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:8043c74dd89f4512beeab30ad3df084454e04ab3a2798795f685d11d0e1ebcca",
+      "hash": "sha256:b61bf9f06413340637063575029c30f912f29e1b353e2ff227cc5efbedafcf4e",
       "rule_id": "PE3",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:deac77e47ad4bbdf4dabf6bb57eee594d5c0ee70a0fa1b34cc53453a69f2bdd0",
+      "hash": "sha256:47aa7ec2290d0a48ffa67436ac51db64003c640496aa500ee84fc03776442f5c",
       "rule_id": "PE3",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:fba87e93d509422b9638147c8c0184c3fb0a4403339585bba9852715552fbcdc",
+      "hash": "sha256:81d909148ec1d7314a845eb2acd752eb367043e4f6077fd774eec9b662b19fb6",
       "rule_id": "EA1",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "secure-setup"
     },
     {
-      "hash": "sha256:fa13c98eb7272289a9310e3223ec50500939f132bdab3bf5350e7d5f83b0f17b",
+      "hash": "sha256:4808e193ab179f3326ae55deddf9a7fe8ed63e35c260a651b28ee99c54af58ee",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
       "skill": "secure-setup"
     },
     {
-      "hash": "sha256:609c82bd5af8477795af7edf1ca4cf4719a5e165d0d9be9517bf26ee04f42698",
+      "hash": "sha256:3aa624f927f910ca79c33276a7fe2fd11be6112c509c04df0f17c784ff019697",
       "rule_id": "PE3",
       "file": "SKILL.md",
       "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",

@@ -1,0 +1,50 @@
+# Scans every skill with NVIDIA SkillSpector (static analysis only, no AI service).
+# Reviewed false positives are listed in .skillspector-baseline.json; any NEW finding fails the check.
+# See CONTRIBUTING.md, "Skill scan", for how to handle a failure.
+name: Scan skills
+
+on:
+  pull_request:
+    paths: ["skills/**", "AGENTS.md", ".skillspector-baseline.json", ".github/workflows/scan-skills.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skillspector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # NVIDIA/SkillSpector v2.13.9 (signed release commit). Update both together.
+      SKILLSPECTOR_REF: 9af01233e8f77a83c230829787e243e56d5c24e7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install SkillSpector from NVIDIA's repo
+        run: python -m pip install "git+https://github.com/NVIDIA/SkillSpector.git@${SKILLSPECTOR_REF}"
+
+      - name: Scan each skill
+        run: |
+          status=0
+          for dir in skills/*/; do
+            name=$(basename "$dir")
+            echo "::group::$name"
+            if skillspector scan "$dir" --no-llm --baseline .skillspector-baseline.json --fail-on-findings --format markdown > "report-$name.md"; then
+              echo "$name: no new findings"
+            else
+              echo "::error title=SkillSpector::$name has new findings (see the job summary)"
+              status=1
+            fi
+            cat "report-$name.md" >> "$GITHUB_STEP_SUMMARY"
+            echo "::endgroup::"
+          done
+          exit $status

@@ -11,12 +11,14 @@ body:
     attributes:
       label: Which skill does this belong to?
       options:
+        - start-here
         - secure-setup
         - safe-code-intake
         - safe-package-install
         - secrets-handling
         - safe-commit-and-push
         - agent-safety
+        - web-app-basics
         - incident-response
         - New skill / not sure
     validations:

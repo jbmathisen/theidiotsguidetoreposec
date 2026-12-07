@@ -1,6 +1,6 @@
 # The Idiot's Guide to Repo Security
 
-**Security skills for your AI assistant, so you don't have to be a security expert to work safely with code, GitHub and AI.**
+**Security skills for your AI assistant, so you don't have to be a security expert to work safely with code, GitHub and AI.** Works with any AI model (Claude, GPT, DeepSeek, Gemini, local models…) and any coding tool.
 
 > 🚧 **Status: draft, under expert review.** Don't rely on this yet. If you know security, we'd love your eyes on it: see [Reviewing](#reviewing-this-draft).
 
@@ -9,6 +9,8 @@
 ## What this is
 
 Lots of people now build things with AI coding tools (Claude Code, Cursor, Copilot, Codex and others) without a security background. That's great, but it means installing unknown packages, leaking API keys, or letting an agent run whatever it wants, often without knowing it's risky.
+
+It's built as a starting point for the [Opensverige](https://github.com/opensverige) community, whatever you're building (apps, games, websites, tools), and it's open to anyone.
 
 This repo is a set of **skills**: short instruction files your AI loads automatically when a situation calls for it. You don't need to remember any of it. When you say *"clone this repo"* or *"add this API key"*, the matching skill kicks in and your AI:
 
@@ -21,24 +23,28 @@ This repo is a set of **skills**: short instruction files your AI loads automati
 
 | Skill | Kicks in when… | Status |
 |---|---|---|
+| [`start-here`](skills/start-here/SKILL.md) | You want to set up your AI (any model, any tool) with these rules and start building | 🟡 Draft |
 | [`secure-setup`](skills/secure-setup/SKILL.md) | You ask to set up your laptop or GitHub account safely | 🟡 Draft |
 | [`safe-code-intake`](skills/safe-code-intake/SKILL.md) | Cloning, downloading or running someone else's code | 🟢 Ready for review |
 | [`safe-package-install`](skills/safe-package-install/SKILL.md) | Adding or updating packages (npm, pip, uv, cargo…) | 🟢 Ready for review |
 | [`secrets-handling`](skills/secrets-handling/SKILL.md) | API keys, tokens, `.env` files, anything credential-shaped | 🟢 Ready for review |
 | [`safe-commit-and-push`](skills/safe-commit-and-push/SKILL.md) | Committing, pushing, making a repo public | 🟡 Draft |
 | [`agent-safety`](skills/agent-safety/SKILL.md) | Adding MCP servers or extensions, changing AI permissions, reading untrusted content | 🟡 Draft |
+| [`web-app-basics`](skills/web-app-basics/SKILL.md) | Building anything with users, logins, forms, payments or a database | 🟡 Draft |
 | [`incident-response`](skills/incident-response/SKILL.md) | "I think I ran something bad", or an antivirus alert | 🟠 Needs expert input |
 
 🟢 complete, needs review · 🟡 drafted, gaps marked · 🟠 outline only, needs an expert
 
 ## How to use it (once it's out of draft)
 
-You won't have to do this by hand. Ask your AI:
+You won't have to do this by hand. It doesn't matter which AI you use. Ask it:
 
-> *Install the security skills from https://github.com/jbmathisen/theidiotsguidetoreposec at release `v1.0`, then run the `secure-setup` skill with me.*
+> *Read `skills/start-here/SKILL.md` from https://github.com/jbmathisen/theidiotsguidetoreposec at release `v1.0`, and follow it with me.*
 
-- **Claude Code:** skills go in `~/.claude/skills/<skill-name>/SKILL.md` (all projects) or `.claude/skills/` (one project).
-- **Other tools:** many read the same `SKILL.md` format; check your tool's docs for where skills go. If yours doesn't, copy [`AGENTS.md`](AGENTS.md) into your project. It tells the AI which skill file to read in which situation.
+It will find out which tool and model you use, put the rules where your tool reads them, lock down what the AI can reach, and offer a security check-up of your computer and GitHub account.
+
+- **Coding tools** (terminal agents, AI editors): the rules go into your project as `AGENTS.md` plus the `skills/` folder. Most tools read `AGENTS.md` directly; `start-here` covers the ones that need a pointer.
+- **Chat in a browser:** paste [`AGENTS.md`](AGENTS.md) into the chat's custom instructions, and paste a skill into the chat when its situation comes up.
 
 **Always point your AI at a tagged release, not the `main` branch.** Your AI follows these files, so you want a version that has been reviewed, not whatever was merged five minutes ago.
 

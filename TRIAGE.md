@@ -98,6 +98,28 @@ These came out of the triage and matter more than any single tip:
 
 ---
 
+## Round 2: proposals
+
+New suggestions, judged on the same criteria. The guide's purpose was also clarified: it's a starting point for the Opensverige community, who build anything (apps, games, websites, tools) with any AI model and tool. That brings *what people build* into scope, not only *how they work*.
+
+| Tip | T | E | C | B | A | V | Verdict | Notes |
+|---|---|---|---|---|---|---|---|---|
+| **Scope and setup** | | | | | | | | |
+| Model-agnostic setup: `AGENTS.md` as the single entry point, with a small per-tool table | High (rules never read = no protection) | Moderate (tool docs; `AGENTS.md` is widely supported) | Low | Low | AI, with a yes before settings change | Yes | **Proposed Core** | New skill `start-here`. The per-tool table goes stale fast; verify it before every release. |
+| Explain where the code goes (hosted vs local model, provider data policy) | Medium | Moderate (provider policies) | Low | Low | AI explains; human decides | Partly | **Proposed Recommended** | In `start-here` and `agent-safety`. Stay neutral: facts, not a provider recommendation. |
+| **Skills and rules files** | | | | | | | | |
+| Scan skills, rules files and MCP servers before installing (skill scanner, e.g. NVIDIA SkillSpector) | High (a skill is instructions the AI follows; this guide included) | Moderate (vendor research and docs; young tool) | Low | Low | AI | Yes | **Proposed Recommended** | In `agent-safety` §4. Category first, tool as example (finding 6). Default mode sends content to an AI service: recommend `--no-llm`. Expect warnings on security guides that quote attack text. Also run on this repo in CI. |
+| **Web apps** (new skill `web-app-basics`) | | | | | | | | |
+| User input is never code: no escape hatches, parameterised queries (XSS, injection) | High | Strong (OWASP Top 10, XSS and SQL injection cheat sheets) | Low | Low | AI | Yes (code search) | **Proposed Core** | Frameworks escape by default; the risk is the escape hatches AI code reaches for. |
+| Server-side access checks; don't build your own login | High | Strong (OWASP Top 10: Broken Access Control) | Low | Low | AI | Partly | **Proposed Core** | |
+| No secrets in frontend code or `…PUBLIC…` env variables | High | Strong (well-documented leaks) | Low | Low | AI | Yes | **Proposed Core** | |
+| Database access rules on (Supabase RLS, Firebase Security Rules) | High | Strong (vendor docs; well-documented leaks in AI-built apps) | Low | Medium (strict rules can break the app until policies are written) | AI | Yes (test as another user) | **Proposed Core** | Needs citations to incidents. |
+| CSRF: keep framework protection on; no changes on `GET`; `SameSite` cookies | Medium (browsers default to `SameSite=Lax`) | Strong (OWASP CSRF cheat sheet) | Low | Low | AI | Yes | **Proposed Recommended** | |
+| Clickjacking: `frame-ancestors` header | Low–medium (pages with one-click actions) | Strong (OWASP Clickjacking cheat sheet) | Very low | Low | AI | Yes (`curl -I`) | **Proposed Recommended** | One header. Not possible on static hosts without custom headers, which is fine without logins. |
+| Full Content-Security-Policy | Medium | Strong | **High** (easy to break the site) | Medium | AI | Yes | **Expert input** | Probably too much for beginners. |
+
+---
+
 ## Where each verdict ended up
 
 After round 1, the checklist was split into situation-triggered skills. Tips marked Cut are gone; the rest live here:
@@ -113,6 +135,9 @@ After round 1, the checklist was split into situation-triggered skills. Tips mar
 | 7. Scanners | Used inside `safe-code-intake` and `safe-commit-and-push` |
 | 8. Incident response | `skills/incident-response` |
 | Operating rules (findings 1–3) | `AGENTS.md`, plus each skill's ground rules |
+| Round 2: setup for any model and tool | `skills/start-here`, `README.md`, `AGENTS.md` |
+| Round 2: skill scanning, where the code goes | `skills/agent-safety` |
+| Round 2: web apps | `skills/web-app-basics` |
 | Release pinning (finding 2) | `README.md` ("point your AI at a tagged release") and `CONTRIBUTING.md` |
 
 Open expert questions are also marked inline in the skills with `❓ Expert input needed`.
@@ -127,3 +152,5 @@ Open expert questions are also marked inline in the skills with `❓ Expert inpu
 4. Incident response: the right order of steps for a beginner, and when to wipe the machine.
 5. Scope: do backups, browser hygiene and phishing belong here, or do we link out?
 6. Per-OS differences: Windows Home vs Pro, macOS, Linux distros.
+7. Per-tool setup: who keeps the `start-here` table of tools (where each reads `AGENTS.md`, how each blocks `.env`) correct between releases?
+8. Web apps: should a full Content-Security-Policy be in scope, and which hosting platforms need header examples?

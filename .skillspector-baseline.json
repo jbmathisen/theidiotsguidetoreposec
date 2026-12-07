@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "scanner_version": "2.13.9",
+  "rules": [],
+  "fingerprints": [
+    {
+      "hash": "sha256:3f673c8a4c37e0706c4584c0d885b3275d02403dc1e5e859d8d77aeaf8b110c3",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "agent-safety"
+    },
+    {
+      "hash": "sha256:80fc4491d90edaffb163f3a749c37f8f6010d7d25931bfd86fc3be632973bdfe",
+      "rule_id": "EA1",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "safe-package-install"
+    },
+    {
+      "hash": "sha256:9909d29856a89e0fe1472b9076aa08c22f8b278d48f7f59c98266d8d5da81a50",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "safe-package-install"
+    },
+    {
+      "hash": "sha256:e152608a71b857cd16fb40f95e53f2cac094f3752478b475c3e7ef04506541ed",
+      "rule_id": "SC2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "safe-package-install"
+    },
+    {
+      "hash": "sha256:5fecdc0891591a321a6d725e59df200e49b38a0f97677f169268fa8159654273",
+      "rule_id": "SC2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "safe-package-install"
+    },
+    {
+      "hash": "sha256:23f50fd38e6899172e9dd3bee8ed1c5b359fa30b6908c6bf373f0f907d7eecce",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secrets-handling"
+    },
+    {
+      "hash": "sha256:8043c74dd89f4512beeab30ad3df084454e04ab3a2798795f685d11d0e1ebcca",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secrets-handling"
+    },
+    {
+      "hash": "sha256:deac77e47ad4bbdf4dabf6bb57eee594d5c0ee70a0fa1b34cc53453a69f2bdd0",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secrets-handling"
+    },
+    {
+      "hash": "sha256:fba87e93d509422b9638147c8c0184c3fb0a4403339585bba9852715552fbcdc",
+      "rule_id": "EA1",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secure-setup"
+    },
+    {
+      "hash": "sha256:fa13c98eb7272289a9310e3223ec50500939f132bdab3bf5350e7d5f83b0f17b",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secure-setup"
+    },
+    {
+      "hash": "sha256:609c82bd5af8477795af7edf1ca4cf4719a5e165d0d9be9517bf26ee04f42698",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "secure-setup"
+    },
+    {
+      "hash": "sha256:688498c02dbbd556d6bb993221fbeca345ea5b6cf65bb75766be493aa04a96d8",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "skill": "start-here"
+    }
+  ]
+}

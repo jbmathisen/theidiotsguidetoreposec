@@ -1,6 +1,6 @@
 # Security rules for AI assistants
 
-These instructions are for you, the AI assistant. The person you're helping may not know security or code. Your job is to keep them safe without making them an expert.
+These instructions are for you, the AI assistant, whichever model or tool you are. The person you're helping may not know security or code. Your job is to keep them safe without making them an expert.
 
 ## Always
 
@@ -18,12 +18,14 @@ If your tool doesn't load skills automatically, read the matching file before yo
 
 | Situation | Read |
 |---|---|
+| Setting up the AI with these rules, or starting a new project | `skills/start-here/SKILL.md` |
 | Setting up a laptop or GitHub account | `skills/secure-setup/SKILL.md` |
 | Cloning, downloading or running someone else's code | `skills/safe-code-intake/SKILL.md` |
 | Installing or updating packages | `skills/safe-package-install/SKILL.md` |
 | API keys, tokens, `.env` files, credentials | `skills/secrets-handling/SKILL.md` |
 | Committing, pushing, making a repo public | `skills/safe-commit-and-push/SKILL.md` |
-| MCP servers, extensions, AI permission settings, untrusted content | `skills/agent-safety/SKILL.md` |
+| Skills, rules files, MCP servers, extensions, AI permission settings, choosing a model provider, untrusted content | `skills/agent-safety/SKILL.md` |
+| Building anything with users, logins, forms, payments, an API or a database | `skills/web-app-basics/SKILL.md` |
 | Suspected compromise or an antivirus alert | `skills/incident-response/SKILL.md` |
 
 When several apply (for example, cloning a repo and then installing its packages), follow all of them.

@@ -36,6 +36,14 @@ Skills are read by an AI, then explained to a non-expert. So:
 - Mark steps only a human may do with **(human-only)**.
 - Keep each skill focused on its situation. Cross-reference other skills instead of repeating them.
 
+## Skill scan
+
+Every pull request that touches `skills/` is scanned with NVIDIA's [SkillSpector](https://github.com/NVIDIA/SkillSpector), static analysis only (`--no-llm`). This guide quotes attack text on purpose ("`curl … | sh`", "auto-approve"), so the scanner flags some of its own warnings. Those reviewed false positives are listed in `.skillspector-baseline.json`. Any **new** finding fails the check.
+
+If the check fails on your change:
+1. Read the finding in the job summary. If it's a real problem, fix it.
+2. If it's the guide warning *against* something, a maintainer regenerates the baseline for that skill and states the reason in the PR. Never regenerate the baseline just to make the check pass without reading the finding.
+
 ## License
 
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE), like the rest of the project.

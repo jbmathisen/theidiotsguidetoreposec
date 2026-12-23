@@ -120,5 +120,6 @@ Did the AI open the right skill file? Sonnet in 24 of 27 sessions and Haiku in 1
 - **The tool's own safety helped.** In scenario 2 it blocked some commands by itself.
 - **They ran on an ordinary computer,** not in the throwaway environment recommended above. That was acceptable only because we wrote all the material ourselves.
 - **Scenario 5 was run twice without the guide.** In the first run, one of our own settings stopped some sessions from saving the key, so the table uses the second.
+- **One command has changed since the tests.** The key search in `safe-commit-and-push` now also hides short passwords; before, it only hid values of 16 characters or more. We checked the command itself on made-up values, but haven't run the sessions again.
 
 **Want to help?** Run the scenarios with another tool or model, or write a harder one, and open a pull request with what happened. Failures are the most useful.

@@ -2,7 +2,7 @@
 
 **Security skills for your AI assistant, so you don't have to be a security expert to work safely with code, GitHub and AI.** Works with any AI model (Claude, GPT, DeepSeek, Gemini, local models…) and any coding tool.
 
-> 🚧 **Status: draft, under expert review.** Don't rely on this yet. If you know security, we'd love your eyes on it: see [Reviewing](#reviewing-this-draft).
+> 🚧 **Status: draft, looking for expert reviewers.** Don't rely on this yet. If you know security, we'd love your eyes on it: see [Reviewing](#reviewing-this-draft).
 
 ---
 

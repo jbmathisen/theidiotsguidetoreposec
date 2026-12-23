@@ -59,4 +59,4 @@ A one-time walkthrough that brings a beginner's laptop and GitHub account to a s
 > ❓ **Expert input needed:** whether backups, browser hygiene and phishing awareness belong in this skill or should be linked out; per-OS details for Linux.
 
 ## Report
-A checklist of every step: ✅ already done · 🔧 done now · 👤 user must do · ⏭️ skipped (why).
+Start with what the user still has to do, most important first. After that, a checklist of every step: ✅ already done · 🔧 done now · 👤 user must do · ⏭️ skipped (why).

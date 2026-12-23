@@ -2,9 +2,9 @@
 
 **Your AI can build almost anything. It'll also run almost anything.** This is a free set of instructions that teaches it to check first.
 
-<a href="media/film.mp4?raw=true"><img src="media/film-preview.webp" alt="Preview of the film. Twelve apps with hidden code roll into a laptop. With the guide, a gate stops them, and the AI reports: Don't run this app." width="100%"></a>
+<a href="https://namepending.se/repo-guide/"><img src="media/film-preview.webp" alt="Preview of the film. Twelve apps with hidden code roll into a laptop. With the guide, a gate stops them, and the AI reports: Don't run this app." width="100%"></a>
 
-**[Download the film with sound](media/film.mp4?raw=true)** (1 minute, 3.6 MB) · [subtitles](media/film.srt)
+**[▶ Watch the film with sound](https://namepending.se/repo-guide/)** (1 minute, with subtitles)
 
 ## In short
 

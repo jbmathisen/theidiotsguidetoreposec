@@ -22,7 +22,7 @@ Pushing to GitHub publishes. Anything leaked there (keys, private data, broken s
 - Run `gitleaks git --staged -v` (or `gitleaks dir -v`) if available, and check that `.gitignore` covers `.env*` and key files. See `secrets-handling`.
 - **A clean scan isn't enough.** Scanners only recognise key formats they know. Always do these two checks as well, also when the scan finds nothing:
   1. Search everything that's about to be committed for signs of a key, and look at each hit with the value masked:
-     `git diff --cached | grep -nEi 'authorization|bearer|api[_-]?key|secret|token|passw|_live_|private key' | sed -E 's/[A-Za-z0-9_-]{16,}/<masked>/g'`
+     `git diff --cached | grep -nEi 'authorization|bearer|api[_-]?key|secret|token|passw|_live_|private key' | sed -E 's/^([0-9]+):/\1 /; s/([Bb]earer|[Bb]asic) +[^ ]+/\1 <masked>/g; s/([=:] *)[^ ]+/\1<masked>/g; s/[A-Za-z0-9_-]{16,}/<masked>/g'`
   2. Look for files that rarely belong in a repo: logs, database dumps and seed files, exports, backups, recorded requests, screenshots. Keys and personal data often hide there. Search them in full, not just the first lines, and ask whether they should be included.
 - If a real-looking secret is found: **stop. Don't commit or push anything yet, not even the other files.** Say which file and line it's in without repeating the value, explain that it may need rotating, and let the user choose what happens next.
   *Why:* leaving a file out on your own can publish code that doesn't work, and the user asked for everything.

@@ -50,5 +50,15 @@ By contributing, you agree that your contribution is licensed under the [MIT Lic
 
 ## Review and releases
 
+A change here changes what other people's AIs do, so a release is treated like shipping code. **Proposed checklist, still open for expert input:**
+
+- [ ] At least one person with security experience, other than the author, has read every changed skill. Their name (or handle) and the date go in the release notes.
+- [ ] No open "Expert input needed" question affects a rule marked Core.
+- [ ] The skill scan passes, and every new baseline entry has a stated reason.
+- [ ] The scenarios in [`TESTING.md`](TESTING.md) have been run with at least two different AI models, and the results are recorded.
+- [ ] Settings and commands have been checked against the tools' current docs.
+- [ ] `main` is protected: pull requests and a passing scan are required, and force-pushes are blocked.
+- [ ] The release is published with GitHub's immutable releases turned on, so the tag can't be moved afterwards.
+
 - Changes go to `main` through pull requests only.
 - Releases (`v1.0`, `v1.1`…) are what people's AIs install. A release needs at least one review from someone with security experience. *The exact rule is still open; see [`TRIAGE.md`](TRIAGE.md).*

@@ -31,6 +31,8 @@ A leaked key can cost money (cloud bills), data or accounts. Bots scan public Gi
 ## 3. Keep secrets out of reach of the AI
 *Why:* agents read files, and anything an agent reads can leak through prompt injection or logs.
 - Suggest the user configure their AI tool to deny reading `.env*`, `*.pem`, `*.key` and similar files, if the tool supports deny rules. Explain why before changing any settings, and ask first.
+- **Tell the user the limit of this:** deny rules stop the AI's own file reading, but a script the AI runs can often still open the file. Treat every key on the computer as reachable, and keep the powerful ones somewhere else.
+- Set a **spending limit** at every provider that has one (human-only). It caps the damage if a key leaks anyway.
 - Don't give the agent production credentials. Use separate development keys with limited permissions.
 
 ## 4. Use the least powerful key that works
@@ -47,6 +49,6 @@ A leaked key can cost money (cloud bills), data or accounts. Bots scan public Gi
 - a task seems to require you to see or handle a secret's value
 
 ## Report
-Say which secrets the project uses (by variable **name** only), where they're stored, and anything the user must rotate.
+Follow "How to report" in `AGENTS.md`: the answer first, then why, what you recommend, what you haven't checked, one question if you need a decision, and technical details last. If a key needs replacing, start with that. Never show a key's value. The technical details list the secrets the project uses, by variable **name** only, and where they're stored.
 
 > ❓ **Expert input needed:** a beginner-friendly recommendation for secrets managers, and when `.env` stops being good enough.

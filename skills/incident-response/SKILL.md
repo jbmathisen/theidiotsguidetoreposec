@@ -31,4 +31,4 @@ description: Use when the user suspects they ran malicious code, installed a bad
 > ❓ **Expert input needed:** correct order of steps for a beginner; when to wipe versus clean; what to check for persistence; when to involve professionals or report (for example to a national CERT).
 
 ## Report
-List what was done, what the user still needs to do, and a reminder to watch accounts for unusual activity over the coming weeks.
+Start with the one thing the user should do now. After that: what was done, what's left for them, and a reminder to watch accounts for unusual activity over the coming weeks. Keep it short and calm.

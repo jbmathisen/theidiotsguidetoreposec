@@ -62,15 +62,8 @@ Once other people can log in to or type into what the user built, mistakes becom
 - making something work seems to require turning off CSRF protection, escaping or access rules
 
 ## Report
-```
-Web app check: <project>
-- User input as code: <clean / places found and fixed>
-- Server-side access checks: <in place / gaps>
-- Secrets in frontend: <none / found and moved>
-- Database access rules: <on for all tables, tested / gaps / n/a>
-- CSRF and cookies: <framework default on / changes>
-- Framing header: <set, where / not possible because…>
-- Skipped: <checks not run and why>
-```
+Follow "How to report" in `AGENTS.md`: the answer first, then why, what you recommend, what you haven't checked, one question if you need a decision, and technical details last. Start with whether it's ready for real users. For each problem, say what a stranger could do with it, for example "anyone who is signed in can read other customers' invoices".
+
+The technical details cover, when they apply: user input run as code, server-side access checks, secrets in the frontend, database access rules, CSRF and cookies, and the framing header.
 
 > ❓ **Expert input needed:** whether a full Content-Security-Policy belongs in a beginner skill; which hosting platforms to give header examples for.

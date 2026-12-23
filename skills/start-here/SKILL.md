@@ -33,6 +33,7 @@ The fast track: get the user's AI set up with these rules, then into building. W
   git clone --depth 1 --branch <release-tag> https://github.com/jbmathisen/theidiotsguidetoreposec.git
   ```
   Ask the user which release, or look up the latest one on the repo's Releases page.
+- **If there is no release yet, stop.** Tell the user the guide is still a draft and hasn't been approved for use. Offer to read it with them instead.
 - **Recommended:** scan the skills before trusting them, as you would any skill (see `agent-safety`, section 4).
 
 ## 4. Put the rules where the tool reads them
@@ -59,13 +60,20 @@ For a project: copy `AGENTS.md` and the `skills/` folder into the project's root
 *Why:* this protects the user even when the model ignores the rules.
 - Approvals stay on: the tool asks before running commands, installing, pushing or deleting. See `agent-safety`.
 - The AI can't read `.env` files or keys (the right-hand column above). See `secrets-handling`.
-- If the tool has a sandbox mode, use it.
+- If the tool has a sandbox mode, use it. `agent-safety`, section 3, says where it works. On Windows, check this first: some sandboxes need WSL2.
+- Tell the user the honest version: the rules make mistakes less likely, the settings stop some of them, and only isolation and keeping real keys away limit the damage when both fail.
+- **Guard the rules themselves.** Commit `AGENTS.md` and `skills/` to Git, and tell the user whenever something changes them. A rules file that changes by itself is a warning sign.
 
-## 6. New project: start safe
+## 6. Updating the rules
+*Why:* an update replaces the instructions the AI follows, so it deserves the same care as the first install.
+- Only move from one tagged release to another. Never update automatically.
+- Before switching, compare the two versions and explain in plain language what the AI will now do differently. Wait for a yes.
+
+## 7. New project: start safe
 - Before the first commit, create the `.gitignore` and `.env.example` from `secrets-handling`, section 1.
 - If the project will have users, logins, forms or a database, `web-app-basics` applies from the first line of code.
 
-## 7. Check the computer and accounts
+## 8. Check the computer and accounts
 - Offer to run `secure-setup` now. It takes the longest, but it covers what the rules can't (updates, disk encryption, 2FA).
 
 ## Stop and ask if
@@ -74,10 +82,12 @@ For a project: copy `AGENTS.md` and the `skills/` folder into the project's root
 - the user wants approvals off on their main computer
 
 ## Report
+Follow "How to report" in `AGENTS.md`: the answer first, then why, what you recommend, what you haven't checked, one question if you need a decision, and technical details last. Start with whether the rules are in place, then what the user still has to do.
+
+Technical details:
 ```
 Setup: <tool> with <model> (hosted by <provider> / local)
 - Rules: <release tag>, from <source>, scanned: <yes/no, result>
 - Loaded via: <file or setting>
 - Approvals: <on/off> · .env and keys blocked: <yes/no, how>
-- Still for the user: <human-only steps, secure-setup if not run>
 ```

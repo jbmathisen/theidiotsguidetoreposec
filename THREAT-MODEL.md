@@ -36,7 +36,7 @@ It isn't written for companies with their own security team, regulated data, or 
 | The AI does something destructive | Approvals on, explain first | Enforced by the tool while approvals are on | Click fatigue |
 | Common holes in AI-built web apps | `web-app-basics` | Rule, plus tests | Business logic mistakes. It isn't a penetration test |
 | Stolen account | 2FA, password manager, browser sign-in | Enforced by the provider | Stolen login sessions, phishing |
-| **This guide is tampered with** | Tagged releases, pull requests, skill scan, compare before updating | **Not enforced yet:** there is no release, and `main` isn't protected | A maintainer's account is taken over, or a reviewer misses something |
+| **This guide is tampered with** | Tagged releases, pull requests, skill scan, compare before updating | Partly enforced: `main` only takes pull requests with a passing scan, and its history can't be overwritten. **There is no release yet** | A maintainer can still merge without a second reader. An account is taken over, or a reviewer misses something |
 
 ## Not covered
 

@@ -1,0 +1,87 @@
+1
+00:00:00,760 --> 00:00:03,489
+Your AI can build almost anything.
+
+2
+00:00:03,959 --> 00:00:06,050
+It'll also run almost anything.
+
+3
+00:00:06,869 --> 00:00:09,040
+Ask it to try an app you found online,
+
+4
+00:00:09,070 --> 00:00:10,400
+and it just does.
+
+5
+00:00:10,770 --> 00:00:12,299
+Hidden code and all.
+
+6
+00:00:12,720 --> 00:00:15,490
+In our tests, twelve times out of twelve.
+
+7
+00:00:16,049 --> 00:00:18,060
+With The Idiot's Guide to Repo Security?
+
+8
+00:00:19,070 --> 00:00:20,159
+Not once.
+
+9
+00:00:21,470 --> 00:00:24,040
+It's a free set of instructions you give your AI.
+
+10
+00:00:24,860 --> 00:00:27,269
+They tell it what to check before it runs an app,
+
+11
+00:00:27,299 --> 00:00:29,909
+installs a package, or puts your code online.
+
+12
+00:00:30,479 --> 00:00:32,409
+It reads the code first.
+
+13
+00:00:32,830 --> 00:00:36,040
+It looks for passwords and keys before you publish.
+
+14
+00:00:36,339 --> 00:00:40,150
+And when something's off, it stops and tells you in plain words:
+
+15
+00:00:40,200 --> 00:00:43,610
+what it found, why it matters, and what to do next.
+
+16
+00:00:45,060 --> 00:00:47,190
+You don't have to be a security expert.
+
+17
+00:00:47,530 --> 00:00:49,140
+You just keep building.
+
+18
+00:00:50,290 --> 00:00:53,380
+It's open source, and we're working on it right now.
+
+19
+00:00:53,870 --> 00:00:55,000
+Work in security?
+
+20
+00:00:55,300 --> 00:00:57,110
+We'd love to build it with you.
+
+21
+00:00:57,960 --> 00:01:00,330
+The Idiot's Guide to Repo Security.
+
+22
+00:01:00,670 --> 00:01:01,880
+Give it to your AI.

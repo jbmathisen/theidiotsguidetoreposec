@@ -4,8 +4,7 @@
 name: Scan skills
 
 on:
-  pull_request:
-    paths: ["skills/**", "AGENTS.md", ".skillspector-baseline.json", ".github/workflows/scan-skills.yml"]
+  pull_request: # every pull request, because main requires this check
   push:
     branches: [main]
   workflow_dispatch:

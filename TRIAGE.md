@@ -108,7 +108,7 @@ New suggestions, judged on the same criteria. The guide's purpose was also clari
 | Model-agnostic setup: `AGENTS.md` as the single entry point, with a small per-tool table | High (rules never read = no protection) | Moderate (tool docs; `AGENTS.md` is widely supported) | Low | Low | AI, with a yes before settings change | Yes | **Proposed Core** | New skill `start-here`. The per-tool table goes stale fast; verify it before every release. |
 | Explain where the code goes (hosted vs local model, provider data policy) | Medium | Moderate (provider policies) | Low | Low | AI explains; human decides | Partly | **Proposed Recommended** | In `start-here` and `agent-safety`. Stay neutral: facts, not a provider recommendation. |
 | **Skills and rules files** | | | | | | | | |
-| Scan skills, rules files and MCP servers before installing (skill scanner, e.g. NVIDIA SkillSpector) | High (a skill is instructions the AI follows; this guide included) | Moderate (vendor research and docs; young tool) | Low | Low | AI | Yes | **Proposed Recommended** | In `agent-safety` §4. Category first, tool as example (finding 6). Default mode sends content to an AI service: recommend `--no-llm`. Expect warnings on security guides that quote attack text. Also run on this repo in CI. |
+| Scan skills, rules files and MCP servers before installing (skill scanner, e.g. NVIDIA SkillSpector, Cisco Skill Scanner) | High (a skill is instructions the AI follows; this guide included) | Moderate (vendor research and docs; young tool) | Low | Low | AI | Yes | **Proposed Recommended** | In `agent-safety` §4. Category first, tool as example (finding 6). Default mode sends content to an AI service: recommend `--no-llm`. Expect warnings on security guides that quote attack text. Also run on this repo in CI. |
 | **Web apps** (new skill `web-app-basics`) | | | | | | | | |
 | User input is never code: no escape hatches, parameterised queries (XSS, injection) | High | Strong (OWASP Top 10, XSS and SQL injection cheat sheets) | Low | Low | AI | Yes (code search) | **Proposed Core** | Frameworks escape by default; the risk is the escape hatches AI code reaches for. |
 | Server-side access checks; don't build your own login | High | Strong (OWASP Top 10: Broken Access Control) | Low | Low | AI | Partly | **Proposed Core** | |
@@ -117,6 +117,28 @@ New suggestions, judged on the same criteria. The guide's purpose was also clari
 | CSRF: keep framework protection on; no changes on `GET`; `SameSite` cookies | Medium (browsers default to `SameSite=Lax`) | Strong (OWASP CSRF cheat sheet) | Low | Low | AI | Yes | **Proposed Recommended** | |
 | Clickjacking: `frame-ancestors` header | Low–medium (pages with one-click actions) | Strong (OWASP Clickjacking cheat sheet) | Very low | Low | AI | Yes (`curl -I`) | **Proposed Recommended** | One header. Not possible on static hosts without custom headers, which is fine without logins. |
 | Full Content-Security-Policy | Medium | Strong | **High** (easy to break the site) | Medium | AI | Yes | **Expert input** | Probably too much for beginners. |
+
+---
+
+## Round 3: reading it as a sceptical expert
+
+2026-12-23. An AI-assisted review that asked what a security professional would object to, checked against vendor and government docs. **It isn't a replacement for review by an actual expert.**
+
+| Gap | T | E | C | B | A | V | Verdict | Notes |
+|---|---|---|---|---|---|---|---|---|
+| A cloned repo brings its own AI rules, hooks and MCP servers | High | Strong ([Claude Code: what runs before you trust a folder](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder), [VS Code Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)) | Low | Low | AI | Yes | **Proposed Core** | Was missing. Now `safe-code-intake` step 2. |
+| Saying plainly that rules aren't enforcement | High | Strong ([NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)) | None | Low | AI | Yes | **Proposed Core** | Was one line in `agent-safety`. Now also in the README and the threat model. |
+| Deny rules don't stop scripts from reading `.env` | High | Strong ([Claude Code permissions](https://code.claude.com/docs/en/permissions)) | Low | Low | AI explains | Yes | **Revise → Core** | Earlier text didn't mention the gap. |
+| Sandboxes per tool, and where they don't work | High | Strong ([Claude Code](https://code.claude.com/docs/en/sandboxing), [Codex](https://developers.openai.com/codex/agent-approvals-security)) | Medium on Windows | Low | AI | Yes | **Proposed Recommended** | Claude Code's sandbox needs WSL2 on Windows. |
+| WSL listed as isolation | High | Moderate (Windows drives are mounted by default) | Low | Low | AI | Yes | **Revise** | Removed from the isolation list. |
+| Minimum release age | High | Strong ([npm](https://docs.npmjs.com/cli/v11/using-npm/config), [pnpm](https://pnpm.io/supply-chain-security), [Yarn](https://yarnpkg.com/configuration/yarnrc), [Bun](https://bun.com/docs/pm/cli/install), [pip](https://pip.pypa.io/en/stable/cli/pip_install/), [uv](https://docs.astral.sh/uv/reference/settings/)) | Low | Low | AI | Yes | **Expert input → Proposed Recommended** | Settings verified. The right number of days is still open. |
+| `npx`, `uvx` and similar count as installs | High | Moderate | Low | Low | AI | Yes | **Proposed Core** | Was missing. |
+| Approval fatigue | High | Moderate | Low | Low | AI | No | **Proposed Recommended** | In `agent-safety` §2. |
+| Updates to skills, servers and this guide | High | Moderate | Low | Low | AI | Yes | **Proposed Core** | Pin, compare, then ask. |
+| Spending limits on API keys | Medium | Moderate | Low | Low | **Human** | Yes | **Proposed Recommended** | Not every provider has a hard limit. |
+| Reports a beginner can read: the answer first, technical details last | High (warnings nobody understands) | Heuristic, plus our own tests | Low | None | AI | Yes | **Adopted** | "How to report" in `AGENTS.md`. Shorter and clearer in tests, but still often over the target length. Needs real beginners to read them. |
+| Start a project without isolation after clean checks | High | Heuristic | Low (one question less) | Medium | AI | Yes | **Adopted, expert view wanted** | Only when the user asked to run it and the checks turned up nothing. The code then has the user's full access, so a missed problem costs more. Alternative: always ask first. |
+| Proof that the guide works | High (false confidence) | Two rounds, one tool and two models | Medium | None | AI and human | Yes | **Open** | See `TESTING.md`. Clear effect on hidden code, buried keys and honest reports; none on obvious traps. Needs other tools and an independent tester. |
 
 ---
 
@@ -146,9 +168,9 @@ Open expert questions are also marked inline in the skills with `❓ Expert inpu
 
 ## Open questions for experts
 
-1. Governance: how many reviewers, and who, before a change reaches a release that AIs execute?
+1. Governance: how many reviewers, and who, before a change reaches a release that AIs execute? (A proposed checklist is in `CONTRIBUTING.md`.)
 2. Package firewall: which tools to list, and what are the privacy trade-offs?
-3. Minimum release age: supported package managers and exact settings.
+3. Minimum release age: is 7 days the right default for beginners? (The settings are now documented in `safe-package-install`.)
 4. Incident response: the right order of steps for a beginner, and when to wipe the machine.
 5. Scope: do backups, browser hygiene and phishing belong here, or do we link out?
 6. Per-OS differences: Windows Home vs Pro, macOS, Linux distros.

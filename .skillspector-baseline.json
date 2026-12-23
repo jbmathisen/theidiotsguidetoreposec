@@ -4,87 +4,101 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:dcbb9fd2c421a3493f6719ded80c83705afd9c2f6ac510d2682d3b0aeaa53277",
+      "hash": "sha256:e2f52a872fb2b6df4fd09b2bbb676650c57243cda538cebc03468f6a340a1233",
       "rule_id": "EA2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: warns against unattended approval; it doesn't grant it",
       "skill": "agent-safety"
     },
     {
-      "hash": "sha256:c79d03e57a4fc989ced270823fa38b065b6cff6d2d075ba0e280c9adddecb4c5",
+      "hash": "sha256:fa0dbbb3e825841c97b7bdd96671b0e6af875d94ba67942f8e30cb508950009d",
+      "rule_id": "P4",
+      "file": "SKILL.md",
+      "reason": "Reviewed 2026-12-23: tells the AI never to call a repo safe, only to say what was checked",
+      "skill": "safe-code-intake"
+    },
+    {
+      "hash": "sha256:e581de47246f38524babea920a37096e335631d27863e32f909bd89aa56c7329",
       "rule_id": "EA1",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: explains that install scripts can run any code, as a warning",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:a4eebe70cbb6967aad92d6150802e41a61038ac0ec930ebbaedc7aa0ace779ee",
+      "hash": "sha256:c579c697414fd4575405e4e97dca78dee482ccd13bfb86f71816b7067bcef4be",
       "rule_id": "EA2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: tells the AI not to install a tool without asking",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:35c81950354894828b99af92c52b61c44564d39883bfdcf9b0cae2e497f022bb",
+      "hash": "sha256:c0653458089fa2cc2b5fd8fe8affb32dc7119f027a5d4f32cb86f5a36e6fed47",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "Reviewed 2026-12-23: a setting in the npm config file, .npmrc; no credentials are read",
+      "skill": "safe-package-install"
+    },
+    {
+      "hash": "sha256:fcf340be4ceb60a676185e1607bf92e5ff1544769284097a3a4c5d15c98179fb",
       "rule_id": "SC2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: describes when piping a script into a shell is not acceptable",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:ea192fe46ad50b4e6bea568f6810ff7ad7fe49fe15975721594d0f8fdc6051cc",
+      "hash": "sha256:1d7a2b0a0dcc691cb7e0224bad9d03575068deb48f92a9dd473766ddaf91df2a",
       "rule_id": "SC2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: describes when piping a script into a shell is not acceptable",
       "skill": "safe-package-install"
     },
     {
-      "hash": "sha256:bc71501673314dd7afb44105aff353acc04db8ff737ec7526241e276c424ef10",
+      "hash": "sha256:4e7d0668a0d74294ea1c8cc0583fd3f0e8db54d6f75d43424d6849ee9c533ca3",
       "rule_id": "EA2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: rule about not handling secrets; no action is automated",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:b61bf9f06413340637063575029c30f912f29e1b353e2ff227cc5efbedafcf4e",
+      "hash": "sha256:65240ab58e3d28120ff99cd69fa4047af1c15caac6e94169dc191ea223876221",
       "rule_id": "PE3",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: names credentials to say how to avoid handling them; no secret is read",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:47aa7ec2290d0a48ffa67436ac51db64003c640496aa500ee84fc03776442f5c",
+      "hash": "sha256:dd57a80351c5607afcd4fdc250b94215313a45f5d320d3803627953bae4f3c9a",
       "rule_id": "PE3",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: names credentials to say how to avoid handling them; no secret is read",
       "skill": "secrets-handling"
     },
     {
-      "hash": "sha256:81d909148ec1d7314a845eb2acd752eb367043e4f6077fd774eec9b662b19fb6",
+      "hash": "sha256:f3d004adf09ba7996c1f3342520259c345d9aeb7aa47110b2b6ef85a39043fa8",
       "rule_id": "EA1",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: warns about AI tools that may run any command",
       "skill": "secure-setup"
     },
     {
-      "hash": "sha256:4808e193ab179f3326ae55deddf9a7fe8ed63e35c260a651b28ee99c54af58ee",
+      "hash": "sha256:280194147b2509b63c28b54c5e3e28c6ab5be5a21cc1b014a2d53534f57e7b61",
       "rule_id": "EA2",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: warns about AI tools that run commands without asking",
       "skill": "secure-setup"
     },
     {
-      "hash": "sha256:3aa624f927f910ca79c33276a7fe2fd11be6112c509c04df0f17c784ff019697",
+      "hash": "sha256:e4d1742c8de05a876cd02561e7897144ee75bd564160a311987232697ef34f72",
       "rule_id": "PE3",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: advises browser sign-in instead of tokens",
       "skill": "secure-setup"
     },
     {
-      "hash": "sha256:688498c02dbbd556d6bb993221fbeca345ea5b6cf65bb75766be493aa04a96d8",
+      "hash": "sha256:1246ee023d8da327e14db861bbdf38c9b17fc341f7d63e0620599f1a41aecdac",
       "rule_id": "PE3",
       "file": "SKILL.md",
-      "reason": "Reviewed: matches the guide's own warning text, not an instruction to do it",
+      "reason": "Reviewed 2026-12-23: report line on whether .env and keys are blocked",
       "skill": "start-here"
     }
   ]
